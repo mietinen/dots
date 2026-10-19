@@ -10,5 +10,5 @@ case "$1" in
     down)       wpctl set-volume -l "$MAXVOL" @DEFAULT_AUDIO_SINK@ "$NUM"%- ;;
     get)        wpctl get-volume @DEFAULT_AUDIO_SINK@;;
     control)    if command -v pavucontrol >/dev/null ; then pavucontrol
-                else sensible-terminal -e pulsemixer ; fi ;;
+                else sensible-terminal -e wiremix ; fi ;;
 esac
