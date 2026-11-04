@@ -291,7 +291,7 @@ end
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
-for i = 1, 10 do
+for i = 1, 9 do
     local key = i % 10 -- 10 maps to key 0
     hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i}))
     hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
@@ -346,8 +346,11 @@ hl.window_rule({ workspace = "9", match = { class = "telegram-desktop" } })
 -- -----------------------------------------------------------------------------
 
 hl.workspace_rule({ workspace = "4", layout = "scrolling" })
-hl.workspace_rule({ workspace = "special:terminal", on_created_empty = "[float]sensible-terminal" })
 
+hl.on("workspace.created", function(ws)
+    if not ws.is_empty or ws.name ~= "special:terminal" then return end
+    hl.exec_cmd("sensible-terminal", { float = true })
+end)
 
 -- -----------------------------------------------------------------------------
 -- Extra stuff for testing

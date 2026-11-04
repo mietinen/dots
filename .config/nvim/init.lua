@@ -59,6 +59,7 @@ vim.keymap.set('v', '<leader>s', [["hy:%s/<C-r>=escape(@h,'/\:')<CR>/<C-r>=escap
 vim.keymap.set('v', '<leader>p', '"_dP')
 vim.keymap.set('v', 'J', ":m '>+1<CR>gv=gv")
 vim.keymap.set('v', 'K', ":m '<-2<CR>gv=gv")
+vim.keymap.set('n', '<leader>xx', ':cclose <bar> lclose<CR>', { silent = true })
 vim.keymap.set('n', '<leader>tc', function() toggle_opt('cursorline') end)
 vim.keymap.set('n', '<leader>tl', function() toggle_opt('list') end)
 vim.keymap.set('n', '<leader>ts', function() toggle_opt('spell') end)
