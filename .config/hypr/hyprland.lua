@@ -16,7 +16,7 @@ hl.monitor({
 -- -----------------------------------------------------------------------------
 -- Execute if not already running
 function exec_once(arg)
-    local cmd = arg:match("(%w+)(.*)")
+    local cmd = arg:match("(%S+)(.*)")
     hl.exec_cmd([[
     pgrep -fu "$(whoami)" "^]]..cmd..[[" && exit 1
     command -v "]]..cmd..[[" || exit 1
@@ -25,7 +25,7 @@ end
 
 -- Kill process and execute
 function exec_kill(arg)
-    local cmd = arg:match("(%w+)(.*)")
+    local cmd = arg:match("(%S+)(.*)")
     hl.exec_cmd([[
     pkill -fu "$(whoami)" "^]]..cmd..[["
     pidwait -fu "$(whoami)" "^]]..cmd..[["
