@@ -60,10 +60,10 @@ vim.keymap.set('v', '<leader>p', '"_dP')
 vim.keymap.set('v', 'J', ":m '>+1<CR>gv=gv")
 vim.keymap.set('v', 'K', ":m '<-2<CR>gv=gv")
 vim.keymap.set('n', '<leader>xx', ':cclose <bar> lclose<CR>', { silent = true })
-vim.keymap.set('n', '<leader>tc', function() toggle_opt('cursorline') end)
-vim.keymap.set('n', '<leader>tl', function() toggle_opt('list') end)
-vim.keymap.set('n', '<leader>ts', function() toggle_opt('spell') end)
-vim.keymap.set('n', '<leader>tw', function() toggle_opt('wrap') end)
+vim.keymap.set('n', '<leader>tc', function() toggle_opt('cursorline') end, {desc = "Toggle option: cursorline"})
+vim.keymap.set('n', '<leader>tl', function() toggle_opt('list') end, {desc = "Toggle option: list"})
+vim.keymap.set('n', '<leader>ts', function() toggle_opt('spell') end, {desc = "Toggle option: spell"})
+vim.keymap.set('n', '<leader>tw', function() toggle_opt('wrap') end, {desc = "Toggle option: wrap"})
 
 -- -----------------------------------------------------------------------------
 -- Autocmd
