@@ -337,7 +337,7 @@ hl.window_rule({ workspace = "8", match = { class = "(?i:lutris)" } })
 hl.window_rule({ workspace = "9", match = { class = "steam_app_.*" } })
 hl.window_rule({ workspace = "9", match = { class = "steam_proton" } })
 hl.window_rule({ workspace = "9", match = { class = "gamescope" } })
-hl.window_rule({ workspace = "9", match = { class = "telegram-desktop" } })
+hl.window_rule({ workspace = "9", match = { class = "(?i:com.libretro.retroarch)" } })
 
 
 -- -----------------------------------------------------------------------------
@@ -351,6 +351,7 @@ hl.on("workspace.created", function(ws)
     if not ws.is_empty or ws.name ~= "special:terminal" then return end
     hl.exec_cmd("sensible-terminal", { float = true })
 end)
+
 
 -- -----------------------------------------------------------------------------
 -- Extra stuff for testing
