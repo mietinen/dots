@@ -10,9 +10,10 @@
 # ------------------------------------------------------------------------------
 bm_dirs=(
     "$HOME"
+    "${XDG_PROJECTS_DIR:-$HOME/Projects}"
+    "${XDG_PROJECTS_DIR:-$HOME/Projects}/*"
     "$HOME/Stuff"
     "$HOME/Stuff/*"
-    "$HOME/Stuff/code/*"
     "${XDG_DOCUMENTS_DIR:-$HOME/Documents}"
     "${XDG_DOCUMENTS_DIR:-$HOME/Documents}/*"
     "${XDG_DOWNLOAD_DIR:-$HOME/Downloads}"
