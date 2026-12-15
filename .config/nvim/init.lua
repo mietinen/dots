@@ -23,7 +23,7 @@ vim.opt.scrolloff = 7
 vim.opt.spelllang = { 'en', 'nb' }
 vim.opt.formatoptions:remove "o"
 vim.opt.foldmethod = "manual"
-vim.opt.colorcolumn = { 80, 110 }
+vim.opt.colorcolumn = { '80', '110' }
 vim.opt.listchars = { tab = '| ', extends = '>', precedes = '<', trail = '+', nbsp = '~' }
 vim.opt.laststatus = 2
 vim.opt.completeopt = { "menu", "menuone", "noselect" }

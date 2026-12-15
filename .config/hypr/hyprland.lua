@@ -1,6 +1,6 @@
 -- -----------------------------------------------------------------------------
 -- Monitors
--- See https://wiki.hypr.land/Configuring/Basics/Monitors/
+-- See https://wiki.hypr.land/configuring/core/monitors/
 -- -----------------------------------------------------------------------------
 hl.monitor({
     output = "",
@@ -12,7 +12,7 @@ hl.monitor({
 
 -- -----------------------------------------------------------------------------
 -- Autostart
--- See https://wiki.hypr.land/Configuring/Basics/Autostart/
+-- See https://wiki.hypr.land/configuring/core/autostart/
 -- -----------------------------------------------------------------------------
 -- Execute if not already running
 function exec_once(arg)
@@ -50,7 +50,7 @@ end)
 
 -- -----------------------------------------------------------------------------
 -- Environment variables
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
+-- See https://wiki.hypr.land/configuring/core/environment-variables/
 -- -----------------------------------------------------------------------------
 hl.env("XCURSOR_SIZE", "16")
 hl.env("HYPRCURSOR_SIZE", "16")
@@ -61,7 +61,7 @@ hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 
 -- -----------------------------------------------------------------------------
 -- Look and feel
--- See https://wiki.hypr.land/Configuring/Basics/Variables/
+-- See https://wiki.hypr.land/configuring/core/config-options/
 -- -----------------------------------------------------------------------------
 hl.config({
     general = {
@@ -109,7 +109,7 @@ hl.config({
 
 -- -----------------------------------------------------------------------------
 -- Animations
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
+-- See https://wiki.hypr.land/configuring/core/animations/
 -- -----------------------------------------------------------------------------
 hl.curve("myBezier", { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.05} } })
 
@@ -119,18 +119,18 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 1, bezier = "myBezie
 
 -- -----------------------------------------------------------------------------
 -- Layouts
--- See https://wiki.hypr.land/Configuring/Layouts/
+-- See https://wiki.hypr.land/configuring/layouts/
 -- -----------------------------------------------------------------------------
 hl.config({
-    dwindle = { -- https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/
+    dwindle = { -- https://wiki.hypr.land/configuring/layouts/dwindle-layout/
         preserve_split = true, -- You probably want this
     },
 
-    master = { -- https://wiki.hypr.land/Configuring/Layouts/Master-Layout/
+    master = { -- https://wiki.hypr.land/configuring/layouts/master-layout/
         new_status = "slave",
     },
 
-    scrolling = { -- https://wiki.hypr.land/Configuring/Layouts/Scrolling-Layout/
+    scrolling = { -- https://wiki.hypr.land/configuring/layouts/scrolling-layout/
         fullscreen_on_one_column = true,
         column_width = 0.9,
         focus_fit_method = 0,
@@ -147,7 +147,7 @@ hl.config({
         enable_anr_dialog = false,
     },
 
-    ecosystem = { -- https://wiki.hypr.land/configuring/basics/variables/#ecosystem
+    ecosystem = { -- https://wiki.hypr.land/configuring/core/config-options/#ecosystem
         no_update_news = true,
         no_donation_nag = true
     },
@@ -178,7 +178,7 @@ hl.config({
     },
 })
 
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
+-- See https://wiki.hypr.land/configuring/core/devices/
 hl.device({
     name = "tpps/2-elan-trackpoint",
     sensitivity = -0.5,
@@ -187,7 +187,7 @@ hl.device({
 
 -- -----------------------------------------------------------------------------
 -- Keybindings
--- See https://wiki.hypr.land/Configuring/Basics/Binds/ for more
+-- See https://wiki.hypr.land/configuring/core/binds/ for more
 -- -----------------------------------------------------------------------------
 
 mainMod = "SUPER" -- Sets "Windows" key as main modifier
@@ -304,11 +304,11 @@ hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- -----------------------------------------------------------------------------
 -- Windows
--- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
+-- See https://wiki.hypr.land/configuring/core/rules/
 -- -----------------------------------------------------------------------------
 
 hl.window_rule({ suppress_event = "maximize", match = { class = ".*" } }) -- You'll probably like this.
-hl.window_rule({ center = true, match = { float = true } }) -- center floating windows
+-- hl.window_rule({ center = true, match = { float = true } }) -- center floating windows
 
 -- Floating
 hl.window_rule({ float = true, match = { class = "qalculate-gtk" } })
@@ -342,7 +342,7 @@ hl.window_rule({ workspace = "9", match = { class = "(?i:com.libretro.retroarch)
 
 -- -----------------------------------------------------------------------------
 -- Workspaces
--- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
+-- and https://wiki.hypr.land/configuring/core/rules/workspace-rules/
 -- -----------------------------------------------------------------------------
 
 hl.workspace_rule({ workspace = "4", layout = "scrolling" })
